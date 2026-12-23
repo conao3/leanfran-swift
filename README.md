@@ -6,7 +6,7 @@ Compile a Lean block into Swift and call it from a SwiftPM target. Lean and Lake
 
 ## Install
 
-Use Swift 6.0 or later, Lean 4.35.0 with Lake and the [leanfran compiler](https://github.com/conao3/lean-leanfran#get-started). The package builds on Linux and on macOS 10.13 or later, so a consumer `Package.swift` needs no `platforms` setting. Match the SwiftPM dependency to `leanfran --version`. For a published tag, omit the leading `v` in `Package.swift`. This example targets 0.27.0.
+Use Swift 6.0 or later, Lean 4.35.0 with Lake and the [leanfran compiler](https://github.com/conao3/lean-leanfran#get-started). The package builds on Linux and on macOS 10.13 or later, so a consumer `Package.swift` needs no `platforms` setting. Match the SwiftPM dependency to `leanfran --version`. For a published tag, omit the leading `v` in `Package.swift`. This example targets 0.27.1.
 
 ```swift
 // swift-tools-version: 6.0
@@ -14,7 +14,7 @@ import PackageDescription
 
 let package = Package(
   name: "Example",
-  dependencies: [.package(url: "https://github.com/conao3/leanfran-swift", exact: "0.27.0")],
+  dependencies: [.package(url: "https://github.com/conao3/leanfran-swift", exact: "0.27.1")],
   targets: [
     .executableTarget(name: "Example", dependencies: [
       .product(name: "Leanfran", package: "leanfran-swift"),
@@ -23,7 +23,7 @@ let package = Package(
   ])
 ```
 
-For local development or an unpublished tag, replace the `.package(...)` expression with `.package(name: "leanfran-swift", path: "/absolute/path/to/lean-leanfran/langs/Swift")`. Build the compiler from the same checkout. Omit the `LeanfranTesting` product if you do not run model tests.
+To build from a source checkout, replace the `.package(...)` expression with `.package(name: "leanfran-swift", path: "/absolute/path/to/lean-leanfran/langs/Swift")`. Build the compiler from the same checkout. Omit the `LeanfranTesting` product if you do not run model tests.
 
 ## First Lean block
 
