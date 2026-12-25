@@ -2,11 +2,17 @@
 
 This repository mirrors the Swift package from [conao3/lean-leanfran](https://github.com/conao3/lean-leanfran), where development, issues, and pull requests live.
 
-Compile a Lean block into Swift and call it from a SwiftPM target. Lean and Lake run at build time.
+[leanfran](https://github.com/conao3/lean-leanfran/blob/master/README.md) for Swift: compile embedded Lean 4 blocks into SwiftPM targets, validate `Sendable` boundary types and JSON Schema, and verify Swift functions against Lean specifications. Lean and Lake run at build time.
 
 ## Install
 
-Use Swift 6.0 or later, Lean 4.35.0 with Lake and the [leanfran compiler](https://github.com/conao3/lean-leanfran#get-started). The package builds on Linux and on macOS 10.13 or later, so a consumer `Package.swift` needs no `platforms` setting. Match the SwiftPM dependency to `leanfran --version`. For a published tag, omit the leading `v` in `Package.swift`. This example targets 0.28.1.
+Install the prebuilt `leanfran` compiler (Linux and macOS):
+
+```sh
+curl -fsSL https://github.com/conao3/lean-leanfran/releases/latest/download/install.sh | sh
+```
+
+Use Swift 6.0 or later, Lean 4.35.0 with Lake and the [leanfran compiler](https://github.com/conao3/lean-leanfran/blob/master/README.md#get-started). The package builds on Linux and on macOS 10.13 or later, so a consumer `Package.swift` needs no `platforms` setting. Match the SwiftPM dependency to `leanfran --version`. For a published tag, omit the leading `v` in `Package.swift`. This example targets 0.29.0.
 
 ```swift
 // swift-tools-version: 6.0
@@ -14,7 +20,7 @@ import PackageDescription
 
 let package = Package(
   name: "Example",
-  dependencies: [.package(url: "https://github.com/conao3/leanfran-swift", exact: "0.28.1")],
+  dependencies: [.package(url: "https://github.com/conao3/leanfran-swift", exact: "0.29.0")],
   targets: [
     .executableTarget(name: "Example", dependencies: [
       .product(name: "Leanfran", package: "leanfran-swift"),
